@@ -1,0 +1,37 @@
+{
+  "name": "dsh-gpt-compat",
+  "version": "1.0.0",
+  "description": "Safe same-mode sandbox compatibility patch for GPT/Codex on DeepSeek Harness",
+  "type": "module",
+  "bin": {
+    "dsh-gpt-compat": "./cli.mjs"
+  },
+  "scripts": {
+    "check": "node test/run.mjs --check",
+    "test": "node test/run.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "cli.mjs",
+    "install.sh",
+    "install.ps1",
+    "uninstall.mjs",
+    "README.md",
+    "LICENSE",
+    "test"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1396634704/dsh-gpt-compat.git"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "gpt",
+    "codex",
+    "sandbox"
+  ],
+  "license": "MIT"
+}
