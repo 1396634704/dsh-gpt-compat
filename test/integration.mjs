@@ -20,7 +20,6 @@ import { spawnSync } from "node:child_process";
 const here = dirname(fileURLToPath(import.meta.url));
 const cli = resolve(here, "..", "cli.mjs");
 const versions = ["0.1.0-rc.6", "0.1.0-rc.7", "0.1.0-rc.8"];
-const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";
 
 function sha(path) {
   return createHash("sha256").update(readFileSync(path)).digest("hex");
@@ -33,6 +32,14 @@ function run(command, args, options = {}) {
   });
   if (result.error) throw result.error;
   return result;
+}
+
+function runNpm(args) {
+  if (process.env.npm_execpath) return run(process.execPath, [process.env.npm_execpath, ...args]);
+  if (process.platform === "win32") {
+    throw new Error("Windows integration must run through npm test so npm_execpath is available");
+  }
+  return run("npm", args);
 }
 
 function requireStatus(result, expected, label) {
@@ -54,7 +61,7 @@ function packAndExtract(spec, destination) {
   const extractDir = join(destination, "extract");
   mkdirSync(packDir, { recursive: true });
   mkdirSync(extractDir, { recursive: true });
-  const packed = run(npmCommand, ["pack", spec, "--pack-destination", packDir]);
+  const packed = runNpm(["pack", spec, "--pack-destination", packDir]);
   requireStatus(packed, 0, `npm pack ${spec}`);
   const filename = packed.stdout.trim().split(/\r?\n/u).filter(Boolean).at(-1);
   if (!filename) throw new Error(`npm pack ${spec}: missing filename`);

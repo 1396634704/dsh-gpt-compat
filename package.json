@@ -1,6 +1,7 @@
 {
   "name": "dsh-gpt-compat",
   "version": "1.0.0",
+  "private": true,
   "description": "Safe same-mode sandbox compatibility patch for GPT/Codex on DeepSeek Harness",
   "type": "module",
   "bin": {

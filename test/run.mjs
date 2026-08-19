@@ -13,7 +13,7 @@ function run(command, args) {
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
 
-for (const file of ["cli.mjs", "uninstall.mjs", "test/integration.mjs", "test/run.mjs"]) {
+for (const file of ["cli.mjs", "uninstall.mjs", "test/integration.mjs", "test/semantics.mjs", "test/run.mjs"]) {
   run(process.execPath, ["--check", file]);
 }
 
@@ -26,6 +26,7 @@ if (process.platform === "win32") {
   run("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", parse]);
   if (!checkOnly) {
     run(process.execPath, ["test/integration.mjs"]);
+    run(process.execPath, ["test/semantics.mjs"]);
     run("powershell.exe", [
       "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", join(root, "test", "install-lifecycle.ps1"),
     ]);
@@ -35,6 +36,7 @@ if (process.platform === "win32") {
   run("bash", ["-n", "test/install-lifecycle.sh"]);
   if (!checkOnly) {
     run(process.execPath, ["test/integration.mjs"]);
+    run(process.execPath, ["test/semantics.mjs"]);
     run("bash", ["test/install-lifecycle.sh"]);
   }
 }

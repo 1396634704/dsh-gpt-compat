@@ -11,6 +11,8 @@ GPT/Codex 有时会在工具参数中重复传入当前已经生效的 `sandbox_
 - 真正请求更高权限时仍走 DSH 原有校验和 approval，安全边界不变。
 
 > 这不是 GPT 模型供应商配置包，也不会替你添加 API Key 或模型。它只修复工具调用兼容性。
+>
+> 本项目仅通过 GitHub 源码发布；`package.json` 标记为 `private`，不会发布到 npm（npm 上的同名包属于其他作者，与本项目无关）。
 
 ## 特点
 
@@ -161,6 +163,7 @@ npm test
 - 旧 state、root symlink、Windows 本地 `.bin/dsh.cmd`；
 - 不完整补丁拒绝、第二目标 source drift 零部分写入；
 - state I/O 失败退出 `2` 并回滚；
+- 真实 rc.8 Bash/FS ToolDefinition 权限语义：same-mode 0 approval、真实提权 1 approval、缺 justification 执行前拒绝；
 - macOS/Linux 与 Windows PowerShell 安装、重复安装、无参数卸载。
 
 ## 安全说明
